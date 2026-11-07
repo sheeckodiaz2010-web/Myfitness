@@ -4,122 +4,426 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101410">
-<link rel="manifest" href="./manifest.webmanifest">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<title>NEXO · Tu progreso, a tu ritmo</title>
+<title>NEXO · Tu día, paso a paso</title>
 <style>
-:root{--bg:#0b0e0c;--panel:#141a16;--panel2:#1a211c;--line:#29332c;--text:#f1f5f1;--muted:#98a59b;--green:#b7f36b;--green2:#8fce45;--red:#ff8e8e;--radius:20px}
-*{box-sizing:border-box}html{background:var(--bg);color-scheme:dark}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#1b2a1c 0,transparent 45%),var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
-button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.wrap{max-width:760px;margin:auto;padding:18px 16px 28px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 22px}.brand{display:flex;align-items:center;gap:10px}.logo{width:38px;height:38px;border-radius:13px;background:var(--green);color:#101710;display:grid;place-items:center;font-weight:950;font-size:20px;box-shadow:0 0 24px #b7f36b30}.brand b{font-size:19px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.3px}.date{font-size:12px;color:var(--muted);text-align:right}
-h1{font-size:27px;line-height:1.15;margin:0 0 7px;letter-spacing:-.7px}h2{font-size:18px;margin:0 0 13px}h3{font-size:15px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 18px;font-size:13px}.section{margin-top:22px}.card{background:linear-gradient(145deg,#171e19,#121713);border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.muted{color:var(--muted)}.tiny{font-size:11px;color:var(--muted)}.big{font-size:30px;font-weight:750;letter-spacing:-1px}.accent{color:var(--green)}.pill{border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:11px;color:var(--muted)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:13px}.metric strong{font-size:22px;display:block;margin-top:4px}.progress{height:8px;background:#2a332c;border-radius:99px;overflow:hidden;margin:11px 0 5px}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:99px;transition:width .25s}
-.btn{border:0;border-radius:13px;padding:11px 14px;background:var(--green);color:#11180e;font-weight:750}.btn.secondary{background:#263129;color:var(--text);border:1px solid #354239}.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}.btn.danger{background:#3a2222;color:#ffb1b1}.btn.small{padding:8px 11px;font-size:12px}.btn.full{width:100%}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.water-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.water-buttons button{background:#1e2b23;border:1px solid #35483a;color:var(--green);border-radius:13px;padding:12px 5px;font-weight:700}.water-buttons small{display:block;color:var(--muted);font-size:10px;font-weight:400}
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#0d120feF;border-top:1px solid var(--line);backdrop-filter:blur(16px);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px}.nav button{flex:1;max-width:150px;background:transparent;border:0;color:var(--muted);padding:8px 2px;border-radius:12px;font-size:10px}.nav button span{display:block;font-size:19px;margin-bottom:2px}.nav button.active{color:var(--green);background:#1a251c}
-.tab{display:none}.tab.active{display:block}.habit{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #273129}.habit:last-child{border:0}.check{width:25px;height:25px;border:1px solid #526052;border-radius:8px;display:grid;place-items:center;background:#111713;color:#101710;flex:none}.check.done{background:var(--green);border-color:var(--green)}.habit .grow{flex:1}.habit small{display:block;color:var(--muted);font-size:11px}.foodrow{display:flex;gap:8px;margin:9px 0}.foodrow input{flex:1;min-width:0}
-input,select,textarea{width:100%;background:#0e1410;border:1px solid #354139;color:var(--text);padding:12px;border-radius:12px;min-width:0}label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.listitem{padding:10px 0;border-bottom:1px solid #273129}.listitem:last-child{border:0}.tag{font-size:10px;padding:4px 8px;border-radius:99px;background:#263329;color:var(--green)}
-.chart{width:100%;height:170px;display:block}.empty{padding:22px 8px;text-align:center;color:var(--muted);font-size:13px}.mealchips{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0}.mealchips button{background:#202a23;color:#dce8de;border:1px solid #354238;border-radius:99px;padding:7px 10px;font-size:11px}
-.timer{font-size:38px;font-weight:800;letter-spacing:1px;text-align:center;margin:12px 0}.notice{background:#202b22;border:1px solid #40533f;border-radius:13px;padding:11px 13px;color:#d8e9d3;font-size:12px;margin:12px 0}
-.hidden{display:none!important}.footer-note{font-size:11px;color:var(--muted);text-align:center;margin:22px 0}
-@media(min-width:620px){.wrap{padding:24px 22px 40px}.hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.hero-grid .card{height:100%}}
+:root{--bg:#0b0e0c;--panel:#141a16;--panel2:#1a211c;--line:#29332c;--text:#f1f5f1;--muted:#98a59b;--green:#b7f36b;--green2:#8fce45;--radius:20px}
+*{box-sizing:border-box}html{background:var(--bg);color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.wrap{max-width:720px;margin:auto;padding:18px 16px 28px}
+.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 20px}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:40px;height:40px;border-radius:13px;background:var(--green);color:#101710;display:grid;place-items:center;font-weight:950;font-size:21px}
+.brand b{font-size:19px;letter-spacing:2px}.brand small{display:block;color:var(--muted);font-size:11px}
+.date{font-size:12px;color:var(--muted);text-align:right}
+h1{font-size:27px;line-height:1.15;margin:0 0 7px;letter-spacing:-.6px}h2{font-size:18px;margin:0 0 10px}h3{font-size:16px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:14px}.section{margin-top:22px}
+.card{background:linear-gradient(145deg,#171e19,#121713);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}.big{font-size:32px;font-weight:750;letter-spacing:-1px}
+.pill{border:1px solid var(--line);border-radius:99px;padding:6px 10px;font-size:11px;color:var(--muted)}
+.tag{font-size:11px;padding:4px 9px;border-radius:99px;background:#263329;color:var(--green)}
+.progress{height:9px;background:#2a332c;border-radius:99px;overflow:hidden;margin:11px 0 5px}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--green2),var(--green));border-radius:99px}
+.btn{border:0;border-radius:14px;padding:14px 16px;background:var(--green);color:#11180e;font-weight:750;font-size:16px}
+.btn.secondary{background:#263129;color:var(--text);border:1px solid #354239}
+.btn.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.btn.danger{background:#3a2222;color:#ffb1b1}.btn.small{padding:9px 12px;font-size:13px}.btn.full{width:100%}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:10;background:#0d120feF;border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:4px}
+.nav button{flex:1;max-width:170px;background:transparent;border:0;color:var(--muted);padding:8px 2px;border-radius:12px;font-size:11px}
+.nav button span{display:block;font-size:20px;margin-bottom:2px}.nav button.active{color:var(--green);background:#1a251c}
+.tab{display:none}.tab.active{display:block}
+.habit{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid #273129}.habit:last-child{border:0}
+.check{width:28px;height:28px;border:1px solid #526052;border-radius:9px;display:grid;place-items:center;background:#111713;color:#101710;flex:none;font-size:16px}
+.check.done{background:var(--green);border-color:var(--green)}
+.habit .grow{flex:1}.habit small{display:block;color:var(--muted);font-size:12px}
+input{width:100%;background:#0e1410;border:1px solid #354139;color:var(--text);padding:13px;border-radius:12px;min-width:0}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 5px}
+.listitem{padding:11px 0;border-bottom:1px solid #273129}.listitem:last-child{border:0}
+.water-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.water-buttons button{background:#1e2b23;border:1px solid #35483a;color:var(--green);border-radius:13px;padding:12px 5px;font-weight:700}
+.water-buttons small{display:block;color:var(--muted);font-size:10px;font-weight:400}
+.timer{font-size:44px;font-weight:800;letter-spacing:1px;text-align:center;margin:10px 0}
+.notice{background:#202b22;border:1px solid #40533f;border-radius:13px;padding:12px 14px;color:#d8e9d3;font-size:13px;margin:12px 0}
+.hidden{display:none!important}.empty{padding:20px 8px;text-align:center;color:var(--muted);font-size:13px}
+.exercise{padding:12px 0;border-bottom:1px solid #273129}.exercise:last-child{border:0}
+.exercise.current{background:#1c2b1f;border-radius:12px;padding:12px;margin:6px -8px}
+.dots{display:flex;gap:7px;margin-top:10px}.dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#1e2b23;border:1px solid #35483a;font-size:12px}
+.dot.done{background:var(--green);color:#11180e;border-color:var(--green);font-weight:800}
+.chart{width:100%;height:170px;display:block}
+.footer-note{font-size:11px;color:var(--muted);text-align:center;margin:22px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.metric{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:13px}
+.metric strong{font-size:22px;display:block;margin-top:4px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="top"><div class="brand"><div class="logo">N</div><div><b>NEXO</b><small>Tu progreso, a tu ritmo</small></div></div><div class="date" id="today"></div></header>
+<header class="top"><div class="brand"><div class="logo">N</div><div><b>NEXO</b><small>Tu día, paso a paso</small></div></div><div class="date" id="today"></div></header>
 <main>
+
 <section id="setup" class="tab">
-<h1>Comienza con lo que tienes hoy.</h1><p class="sub">Define un punto de partida. Podrás cambiar tus datos después.</p>
+<h1>Empezamos simple.</h1>
+<p class="sub">Solo tu peso. Nada de edad, estatura ni horarios que la app no usaba. Con esto te armo tu plan de 20 minutos al día.</p>
 <div class="card">
-<div class="formgrid"><div><label>Edad</label><input id="sAge" type="number" min="18" max="100" placeholder="Ej. 28"></div><div><label>Estatura (cm)</label><input id="sHeight" type="number" min="120" max="230" placeholder="178"></div><div><label>Peso actual (kg)</label><input id="sWeight" type="number" min="30" max="300" step=".1" placeholder="95"></div><div><label>Peso objetivo (kg)</label><input id="sGoal" type="number" min="30" max="300" step=".1" placeholder="85"></div></div>
-<label>¿Cuánto tiempo puedes dedicar al movimiento?</label><select id="sTime"><option value="10">10 minutos al día</option><option value="20" selected>20 minutos al día</option><option value="30">30 minutos al día</option><option value="45">45 minutos o más</option></select>
-<label>¿A qué hora sueles empezar tu día?</label><input id="sWake" type="time" value="07:00">
-<button class="btn full" style="margin-top:17px" onclick="saveSetup()">Crear mi espacio NEXO</button>
-</div><p class="tiny">Tus datos se guardan en este dispositivo. NEXO ofrece orientación general, no sustituye atención médica.</p>
+<label>Peso actual (kg)</label>
+<input id="sWeight" type="number" min="30" max="300" step=".1" placeholder="Ej. 95">
+<label>Peso objetivo (kg)</label>
+<input id="sGoal" type="number" min="30" max="300" step=".1" placeholder="Ej. 85">
+<button class="btn full" style="margin-top:18px" onclick="saveSetup()">Crear mi plan de hoy</button>
+</div>
+<p class="tiny">Tus datos se guardan solo en este teléfono. Esto es orientación general, no sustituye atención médica. Si sientes dolor en el pecho, mareo intenso o falta de aire inusual, detente y busca atención médica.</p>
 </section>
 
 <section id="home" class="tab">
-<div class="row"><div><h1 id="greeting">Hoy cuenta.</h1><p class="sub">No necesitas hacerlo perfecto; solo avanzar.</p></div><span class="pill" id="streak">Racha: 0 días</span></div>
-<div class="hero-grid">
-<div class="card"><div class="row"><div><div class="tiny">PROGRESO DE HOY</div><div class="big"><span id="percent">0</span><small style="font-size:16px">%</small></div></div><div style="font-size:32px">◉</div></div><div class="progress"><span id="daybar" style="width:0%"></span></div><div class="tiny" id="doneCount">0 de 4 hábitos completados</div></div>
-<div class="card"><div class="tiny">TU PESO MÁS RECIENTE</div><div class="big"><span id="latestWeight">—</span> <small style="font-size:13px">kg</small></div><div class="tiny" id="weightHint">Registra tu peso una vez por semana</div><button class="btn secondary small" onclick="showTab('progress')">Ver progreso</button></div>
+<div class="row"><div><h1 id="greeting">Hoy cuenta.</h1><p class="sub">No necesitas hacerlo perfecto; solo hacer lo de hoy.</p></div><span class="pill" id="streak">Racha: 0 días</span></div>
+
+<div class="card">
+<div class="row"><div><div class="tiny">HOY TE TOCA</div><h2 style="margin-top:6px" id="todayTitle">—</h2><div class="tiny" id="todayFocus">—</div></div><span class="tag">20 min · en casa</span></div>
+<div class="progress"><span id="daybar" style="width:0%"></span></div>
+<div class="tiny" id="doneCount">0 de 3 hábitos de hoy</div>
+<div class="actions" style="margin-top:14px"><button class="btn full" id="startBtn" onclick="startRoutine()">▶ Empezar mi rutina de hoy</button></div>
+<button class="btn ghost full" style="margin-top:8px" onclick="walkOnly()">Hoy solo quiero caminar 20 min</button>
 </div>
+
+<div id="player" class="card hidden">
+<div class="row"><span class="tag" id="stepCount">Paso 1 de 1</span><span class="tiny" id="elapsed">00:00</span></div>
+<h2 style="margin-top:12px" id="stepName">—</h2>
+<p class="sub" id="stepDetail">—</p>
+<div class="timer" id="stepTimer">—</div>
+<div class="tiny" style="text-align:center" id="stepHint"></div>
+<div class="actions" style="justify-content:center;margin-top:14px">
+<button class="btn secondary" id="pauseBtn" onclick="togglePause()">Pausar</button>
+<button class="btn secondary" onclick="skipStep()">Saltar este paso</button>
+<button class="btn ghost" onclick="cancelRoutine()">Salir</button>
+</div>
+<button class="btn full hidden" id="doneStepBtn" style="margin-top:10px" onclick="nextStep()">✓ Listo, siguiente</button>
+<div class="progress"><span id="playerBar" style="width:0%"></span></div>
+</div>
+
+<div class="section"><h2>Tu comida de hoy</h2>
+<div class="card" id="todayFood"></div>
+</div>
+
+<div class="section"><h2>Hábitos de hoy</h2>
+<div class="card" id="homeHabits"></div>
+</div>
+
+<div class="section"><h2>Agua</h2>
+<div class="card"><div class="row"><div><div class="big" style="font-size:26px"><span id="waterBig">0</span> ml</div><div class="tiny">Meta sencilla: 2 litros · 8 vasos al día</div></div></div>
+<div class="progress"><span id="waterBar" style="width:0%"></span></div>
+<div class="water-buttons">
+<button onclick="addWater(250)">+1 vaso<small>250 ml</small></button>
+<button onclick="addWater(500)">+2 vasos<small>500 ml</small></button>
+<button onclick="addWater(250);addWater(250)">+4 vasos<small>1 litro</small></button>
+</div></div></div>
+<p class="tiny" style="text-align:center">Si un ejercicio te duele, sáltalo. Hacer un poco, bien hecho, vale más que forzarte.</p>
+</section>
+
+<section id="plan" class="tab">
+<h1>Tu semana</h1>
+<p class="sub" id="weekLabel">Plan de 7 días, 20 minutos cada uno, en casa y sin equipo.</p>
+<div id="weekPlan"></div>
+<div class="notice">Semanas 1 y 2: hazlo a tu ritmo, con las repeticiones que vienen. A partir de la semana 3 la app te sube un poco las repeticiones sola, sin que tengas que pensar en eso.</div>
+</section>
+
+<section id="food" class="tab">
+<h1>Comer sencillo</h1>
+<p class="sub">Sin contar calorías. Ideas con cosas que sí hay en casa, para que no tengas que pensar qué cocinar.</p>
+<div id="weekFood"></div>
+<div class="card"><h2>Cuando estás fuera</h2>
+<div class="listitem">Yogur natural y una fruta</div>
+<div class="listitem">Sándwich de pollo o atún, con agua natural</div>
+<div class="listitem">Tacos de guisado, sin refresco</div>
+<div class="listitem">Fruta y un puño pequeño de cacahuates</div>
+<p class="tiny">Son ideas generales; elige según hambre, presupuesto y lo que haya disponible.</p></div>
+</section>
+
+<section id="progress" class="tab">
+<h1>Tu progreso</h1>
+<p class="sub">Pésate solo una vez por semana, el mismo día. Lo que importa es la tendencia, no un día.</p>
+<div class="card"><h2>Peso corporal</h2>
+<label>Peso (kg)</label><input id="weightInput" type="number" step=".1" min="30" max="300" placeholder="Ej. 94.5">
+<label>Fecha</label><input id="weightDate" type="date">
+<button class="btn full" style="margin-top:12px" onclick="addWeight()">Guardar peso</button>
+<div id="weightChart" style="margin-top:15px"></div><div id="weightList"></div></div>
 <div class="grid2">
-<div class="metric"><div class="tiny">AGUA HOY</div><strong><span id="waterNow">0</span> <small class="muted" style="font-size:12px">ml</small></strong><div class="progress"><span id="waterBar" style="width:0%"></span></div><small class="tiny" id="waterTarget">Meta orientativa</small></div>
-<div class="metric"><div class="tiny">MOVIMIENTO</div><strong><span id="activityNow">0</span> <small class="muted" style="font-size:12px">min</small></strong><small class="tiny" id="activityTarget">Meta diaria</small></div>
+<div class="metric"><span class="tiny">Cambio desde inicio</span><strong id="weightChange">—</strong></div>
+<div class="metric"><span class="tiny">Mejor racha</span><strong id="bestStreak">0 días</strong></div>
 </div>
-<div class="section"><div class="row"><h2>Hábitos de hoy</h2><button class="btn ghost small" onclick="showTab('habits')">Ver todos</button></div><div class="card" id="homeHabits"></div></div>
-<div class="section"><div class="row"><h2>Agua</h2><span class="tiny">Registra cada vaso o botella</span></div><div class="card"><div class="row"><div><div class="big" style="font-size:25px"><span id="waterBig">0</span> ml</div><div class="tiny">Puedes ajustar las cantidades en cada registro.</div></div><button class="btn secondary small" onclick="customWater()">+ Personalizar</button></div><div class="water-buttons"><button onclick="addWater(250)">+250 ml<small>Vaso</small></button><button onclick="addWater(500)">+500 ml<small>Botella</small></button><button onclick="addWater(750)">+750 ml<small>Botella grande</small></button></div></div></div>
-<div class="section"><div class="row"><h2>Comidas</h2><button class="btn ghost small" onclick="showTab('food')">Registrar</button></div><div class="card" id="homeMeals"><div class="empty">Todavía no registras comidas hoy.</div></div></div>
+<div class="card section"><h2>Esta semana: días que te moviste</h2><div class="dots" id="weekDots"></div><p class="tiny" style="margin-top:10px">Un día incompleto no borra tu avance. Mañana retomas con lo de ese día, sin ponerte al corriente.</p></div>
+<div class="card"><h2>Tus datos</h2><div class="actions">
+<button class="btn secondary" onclick="exportData()">Exportar respaldo</button>
+<button class="btn secondary" onclick="document.getElementById('importFile').click()">Importar respaldo</button>
+<input id="importFile" class="hidden" type="file" accept="application/json" onchange="importData(event)">
+</div><button class="btn danger full" style="margin-top:12px" onclick="resetAll()">Borrar todos mis datos</button></div>
+<p class="footer-note">NEXO · Tus datos permanecen en este dispositivo.</p>
 </section>
 
-<section id="habits" class="tab"><h1>Hábitos</h1><p class="sub">Pequeñas acciones repetidas hacen la diferencia.</p><div class="card"><div class="row"><h2>Agua</h2><span class="tag" id="waterHabitCount">0 ml</span></div><p class="tiny">Toma agua durante el día. La cantidad necesaria cambia según clima, actividad y salud.</p><div class="row"><button class="btn secondary small" onclick="addWater(250)">+ Vaso 250 ml</button><button class="btn secondary small" onclick="addWater(500)">+ Botella 500 ml</button></div></div>
-<div class="card"><h2>Alimentación</h2><div id="foodHabits"></div></div><div class="card"><h2>Movimiento</h2><div id="moveHabits"></div></div><div class="card"><h2>Constancia</h2><div class="grid2"><div class="metric"><span class="tiny">Racha actual</span><strong id="streak2">0 días</strong></div><div class="metric"><span class="tiny">Mejor racha</span><strong id="bestStreak">0 días</strong></div></div><p class="tiny" style="margin-top:10px">Un día incompleto no borra tu avance. Retoma con una acción pequeña.</p></div>
-</section>
-
-<section id="food" class="tab"><h1>Alimentación</h1><p class="sub">Registra lo que realmente comiste, sin contar calorías.</p><div class="card"><label>Tiempo de comida</label><select id="mealType"><option>Desayuno</option><option>Comida</option><option>Cena</option><option>Colación</option></select><label>¿Qué comiste?</label><input id="mealInput" placeholder="Ej. 2 huevos con frijoles y tortillas"><div class="mealchips" id="foodSuggestions"></div><button class="btn full" onclick="addMeal()">Guardar comida</button></div><div class="card"><h2>Registro de hoy</h2><div id="mealList" class="empty">Sin comidas registradas.</div></div>
-<div class="card"><h2>Opciones prácticas cuando estás fuera</h2><div class="listitem">Yogur natural y una fruta <span class="tag">Colación</span></div><div class="listitem">Sándwich de pollo o atún <span class="tag">Comida</span></div><div class="listitem">Fruta y un puño pequeño de cacahuates <span class="tag">Colación</span></div><div class="listitem">Tacos de guisado con agua natural <span class="tag">Comida</span></div><div class="listitem">Avena con leche y plátano <span class="tag">Desayuno</span></div><p class="tiny">Son ideas generales; elige según hambre, presupuesto y disponibilidad.</p></div></section>
-
-<section id="activity" class="tab"><h1>Movimiento</h1><p class="sub">Caminar también cuenta. Empieza con el tiempo que tengas.</p><div class="card"><div class="row"><div><div class="tiny">TIEMPO DE HOY</div><div class="big"><span id="activityBig">0</span> <small style="font-size:13px">min</small></div></div><span class="tag" id="activityGoalTag">Meta inicial</span></div><div class="progress"><span id="activityBar" style="width:0%"></span></div><div class="timer" id="timer">00:00</div><div class="actions" style="justify-content:center"><button class="btn" id="timerBtn" onclick="toggleTimer()">Iniciar</button><button class="btn secondary" onclick="resetTimer()">Reiniciar</button></div><label>Tipo de actividad</label><select id="activityType"><option>Caminar</option><option>Ejercicio en casa</option><option>Bicicleta</option><option>Otra actividad</option></select><div class="row" style="margin-top:13px"><div style="flex:1"><label>Minutos realizados</label><input id="manualMinutes" type="number" min="1" max="600" placeholder="Ej. 20"></div><button class="btn secondary" style="margin-top:27px" onclick="addManualActivity()">Guardar</button></div></div><div class="card"><h2>Actividad registrada hoy</h2><div id="activityList" class="empty">Aún no hay actividad registrada.</div></div><div class="notice">Si llevas tiempo sin ejercitarte, comienza suave. Detente si sientes dolor en el pecho, mareo intenso o falta de aire inusual.</div></section>
-
-<section id="progress" class="tab"><h1>Tu progreso</h1><p class="sub">Observa tendencias, no un solo día.</p><div class="card"><div class="row"><h2>Peso corporal</h2><span class="tiny">Registro semanal</span></div><div class="formgrid"><div><label>Peso (kg)</label><input id="weightInput" type="number" step=".1" min="30" max="300" placeholder="Ej. 94.5"></div><div><label>Fecha</label><input id="weightDate" type="date"></div></div><button class="btn full" style="margin-top:12px" onclick="addWeight()">Guardar peso</button><div id="weightChart" style="margin-top:15px"></div><div id="weightList"></div></div><div class="grid2"><div class="metric"><span class="tiny">Cambio desde inicio</span><strong id="weightChange">—</strong></div><div class="metric"><span class="tiny">Cumplimiento promedio</span><strong id="avgHabits">—</strong></div></div><div class="card section"><h2>Últimos 7 días</h2><div id="weeklyBars"></div></div></section>
-
-<section id="profile" class="tab"><h1>Perfil</h1><p class="sub">Ajusta tus datos y cómo quieres usar NEXO.</p><div class="card"><h2>Datos personales</h2><div class="formgrid"><div><label>Edad</label><input id="pAge" type="number"></div><div><label>Estatura (cm)</label><input id="pHeight" type="number"></div><div><label>Peso objetivo (kg)</label><input id="pGoal" type="number" step=".1"></div><div><label>Tiempo disponible (min)</label><select id="pTime"><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="45">45</option></select></div></div><label>Hora habitual de inicio del día</label><input id="pWake" type="time"><button class="btn full" style="margin-top:13px" onclick="saveProfile()">Guardar cambios</button></div>
-<div class="card"><h2>Recordatorios</h2><p class="tiny">Los avisos funcionan mientras NEXO permanezca abierto. El navegador puede limitar la actividad en segundo plano.</p><label><input id="remindersOn" type="checkbox" style="width:auto;vertical-align:middle"> Activar recordatorios dentro de NEXO</label><label>Primer recordatorio</label><input id="reminderTime" type="time" value="10:00"><label>Frase del recordatorio</label><select id="reminderText"><option>Toma un poco de agua.</option><option>Haz una pausa y camina unos minutos.</option><option>Revisa si ya es hora de comer.</option></select><button class="btn secondary full" style="margin-top:12px" onclick="saveReminders()">Guardar recordatorios</button><button class="btn ghost full" style="margin-top:8px" onclick="enableNotifications()">Permitir notificaciones del navegador</button><div class="tiny" id="notificationStatus" style="margin-top:8px"></div></div>
-<div class="card"><h2>Tus datos</h2><div class="actions"><button class="btn secondary" onclick="exportData()">Exportar respaldo</button><button class="btn secondary" onclick="document.getElementById('importFile').click()">Importar respaldo</button><input id="importFile" class="hidden" type="file" accept="application/json" onchange="importData(event)"></div><button class="btn danger full" style="margin-top:12px" onclick="resetAll()">Borrar todos mis datos</button></div><p class="footer-note">NEXO · Tus datos permanecen en este dispositivo.</p></section>
 </main></div>
-<nav class="nav" id="nav"><button data-tab="home" class="active" onclick="showTab('home')"><span>⌂</span>Inicio</button><button data-tab="habits" onclick="showTab('habits')"><span>✓</span>Hábitos</button><button data-tab="food" onclick="showTab('food')"><span>◒</span>Comidas</button><button data-tab="activity" onclick="showTab('activity')"><span>↗</span>Actividad</button><button data-tab="progress" onclick="showTab('progress')"><span>▥</span>Progreso</button><button data-tab="profile" onclick="showTab('profile')"><span>⚙</span>Perfil</button></nav>
+<nav class="nav" id="nav">
+<button data-tab="home" class="active" onclick="showTab('home')"><span>⌂</span>Hoy</button>
+<button data-tab="plan" onclick="showTab('plan')"><span>▤</span>Mi semana</button>
+<button data-tab="food" onclick="showTab('food')"><span>◒</span>Comida</button>
+<button data-tab="progress" onclick="showTab('progress')"><span>▥</span>Progreso</button>
+</nav>
 <script>
 const $=id=>document.getElementById(id);
-const today=()=>new Date().toISOString().slice(0,10);
+const todayStr=()=>new Date().toISOString().slice(0,10);
 const dateLabel=()=>new Intl.DateTimeFormat('es-MX',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
-const blank=()=>({profile:null,days:{},weights:[],activities:[],meals:[],settings:{reminders:false,reminderTime:'10:00',reminderText:'Toma un poco de agua.'},bestStreak:0});
-let data=load(),timerSeconds=0,timerInterval=null;
-function load(){try{let x=JSON.parse(localStorage.getItem('nexo_v2'));return x&&typeof x==='object'?Object.assign(blank(),x):blank()}catch(e){return blank()}}
-function save(){try{localStorage.setItem('nexo_v2',JSON.stringify(data))}catch(e){alert('No se pudieron guardar los datos. Libera espacio en el navegador e inténtalo de nuevo.')}}
-function day(){if(!data.days[today()])data.days[today()]={water:0,habits:{},};return data.days[today()]}
-function showTab(name){document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));$(name).classList.add('active');document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));if(name==='setup')document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));render();window.scrollTo(0,0)}
-function saveSetup(){let age=+$('sAge').value,height=+$('sHeight').value,weight=+$('sWeight').value,goal=+$('sGoal').value;if(age<18||age>100||height<120||height>230||weight<30||weight>300||goal<30||goal>300){alert('Revisa edad, estatura y pesos. Para esta versión el registro es para personas adultas.');return}data.profile={age,height,weight,goal,time:+$('sTime').value,wake:$('sWake').value};if(!data.weights.length)data.weights.push({date:today(),weight});save();showTab('home')}
-function saveProfile(){let p=data.profile;p.age=+$('pAge').value;p.height=+$('pHeight').value;p.goal=+$('pGoal').value;p.time=+$('pTime').value;p.wake=$('pWake').value;save();render();alert('Perfil actualizado.')}
-function addWater(ml){day().water+=ml;save();render()}
-function customWater(){let n=prompt('¿Cuántos mililitros quieres registrar?','350');n=Number(n);if(Number.isFinite(n)&&n>0&&n<=3000)addWater(Math.round(n));else if(n)alert('Escribe una cantidad entre 1 y 3000 ml.')}
-const habits=[{id:'veg',name:'Incluí fruta o verdura',desc:'En alguna comida del día'},{id:'regular',name:'Comí con atención',desc:'Sin exigirme perfección'},{id:'move',name:'Me moví un poco',desc:'Caminar también cuenta'},{id:'sleep',name:'Cuidé mi descanso',desc:'Preparé mi rutina para dormir'}];
-function toggleHabit(id){let h=day().habits;h[id]=!h[id];save();render()}
-function habitHTML(h){let yes=!!day().habits[h.id];return `<div class="habit"><button class="check ${yes?'done':''}" aria-label="Marcar hábito" onclick="toggleHabit('${h.id}')">${yes?'✓':''}</button><div class="grow"><b>${h.name}</b><small>${h.desc}</small></div><span class="tiny">${yes?'Hecho':'Pendiente'}</span></div>`}
-function addMeal(){let v=$('mealInput').value.trim();if(!v){alert('Escribe qué comiste.');return}data.meals.push({date:today(),type:$('mealType').value,text:v});$('mealInput').value='';save();render()}
-function deleteMeal(i){let a=data.meals.filter(x=>x.date===today());let target=a[i];if(!target)return;let idx=data.meals.indexOf(target);data.meals.splice(idx,1);save();render()}
-function addManualActivity(){let m=+$('manualMinutes').value;if(!Number.isFinite(m)||m<1||m>600){alert('Registra entre 1 y 600 minutos.');return}data.activities.push({date:today(),minutes:Math.round(m),type:$('activityType').value});$('manualMinutes').value='';save();render()}
-function toggleTimer(){if(timerInterval){clearInterval(timerInterval);timerInterval=null;$('timerBtn').textContent='Continuar';return} $('timerBtn').textContent='Pausar';timerInterval=setInterval(()=>{timerSeconds++;$('timer').textContent=fmt(timerSeconds)},1000)}
-function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-function resetTimer(){if(timerInterval)clearInterval(timerInterval);timerInterval=null;timerSeconds=0;$('timer').textContent='00:00';$('timerBtn').textContent='Iniciar'}
-function finishTimer(){let m=Math.floor(timerSeconds/60);if(m>0){data.activities.push({date:today(),minutes:m,type:$('activityType').value});save()}resetTimer();render()}
-function addWeight(){let w=+$('weightInput').value,d=$('weightDate').value||today();if(!Number.isFinite(w)||w<30||w>300){alert('Escribe un peso válido.');return}let last=data.weights.slice().sort((a,b)=>a.date.localeCompare(b.date)).at(-1);if(last&&d<last.date){alert('Elige una fecha igual o posterior al último registro.');return}let same=data.weights.find(x=>x.date===d);if(same){if(!confirm('Ya existe un registro para esa fecha. ¿Quieres reemplazarlo?'))return;same.weight=w}else data.weights.push({date:d,weight:w});data.weights.sort((a,b)=>a.date.localeCompare(b.date));$('weightInput').value='';save();render()}
-function saveReminders(){data.settings.reminders=$('remindersOn').checked;data.settings.reminderTime=$('reminderTime').value;data.settings.reminderText=$('reminderText').value;save();alert('Recordatorios guardados. Mantén NEXO abierto para que pueda avisarte.')}
-async function enableNotifications(){if(!('Notification'in window)){$('notificationStatus').textContent='Este navegador no admite notificaciones.';return}let p=await Notification.requestPermission();$('notificationStatus').textContent=p==='granted'?'Permiso concedido. Los avisos dependen de que el navegador mantenga la página activa.':'Permiso no concedido.'}
-function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nexo-respaldo-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}
-function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x||typeof x!=='object'||!x.profile||!Array.isArray(x.weights)||!Array.isArray(x.meals)||!Array.isArray(x.activities)||typeof x.days!=='object')throw Error();if(!confirm('Esto reemplazará los datos actuales. ¿Continuar?'))return;data=Object.assign(blank(),x);save();render();alert('Respaldo importado.')}catch(err){alert('El archivo no parece ser un respaldo válido de NEXO.')}finally{e.target.value=''}};r.readAsText(f)}
-function resetAll(){if(!confirm('¿Borrar todos tus registros y tu perfil? Esta acción no se puede deshacer.'))return;if(!confirm('Confirma una vez más: se eliminarán tus datos guardados en este dispositivo.'))return;localStorage.removeItem('nexo_v2');data=blank();showTab('setup')}
-function streakCalc(){let n=0,d=new Date();for(let i=0;i<365;i++){let k=d.toISOString().slice(0,10),x=data.days[k];if(x&&habits.filter(h=>x.habits?.[h.id]).length>=2)n++;else if(i===0){d.setDate(d.getDate()-1);continue}else break;d.setDate(d.getDate()-1)}return n}
-function render(){if(!data.profile){$('setup').classList.add('active');$('home').classList.remove('active');$('nav').classList.add('hidden');return}$('nav').classList.remove('hidden');$('today').textContent=dateLabel();let p=data.profile,d=day(),waterGoal=Math.min(3000,Math.max(1500,Math.round(p.weight*30/250)*250)),actGoal=p.time||20,acts=data.activities.filter(x=>x.date===today()),mins=acts.reduce((a,x)=>a+x.minutes,0),meals=data.meals.filter(x=>x.date===today()),done=habits.filter(h=>d.habits[h.id]).length,percent=Math.round(done/4*100);$('greeting').textContent=new Date().getHours()<12?'Buenos días.':new Date().getHours()<19?'Vamos paso a paso.':'Cierra el día con calma.';$('percent').textContent=percent;$('daybar').style.width=percent+'%';$('doneCount').textContent=done+' de 4 hábitos completados';$('waterNow').textContent=d.water;$('waterBig').textContent=d.water;$('waterBar').style.width=Math.min(100,d.water/waterGoal*100)+'%';$('waterTarget').textContent='Referencia orientativa: '+waterGoal+' ml';$('activityNow').textContent=mins;$('activityBig').textContent=mins;$('activityTarget').textContent='Objetivo inicial: '+actGoal+' min';$('activityBar').style.width=Math.min(100,mins/actGoal*100)+'%';$('activityGoalTag').textContent='Meta: '+actGoal+' min';$('waterHabitCount').textContent=d.water+' ml';let ws=data.weights.slice().sort((a,b)=>a.date.localeCompare(b.date)),latest=ws.at(-1);$('latestWeight').textContent=latest?latest.weight:'—';$('weightHint').textContent=latest?'Último registro: '+latest.date:'Registra tu peso una vez por semana';$('streak').textContent='Racha: '+streakCalc()+' días';$('streak2').textContent=streakCalc()+' días';$('bestStreak').textContent=data.bestStreak+' días';$('homeHabits').innerHTML=habits.map(habitHTML).join('');$('foodHabits').innerHTML=habits.slice(0,2).map(habitHTML).join('');$('moveHabits').innerHTML=habits.slice(2).map(habitHTML).join('');$('homeMeals').innerHTML=meals.length?meals.slice(-3).map(m=>`<div class="listitem"><span class="tag">${esc(m.type)}</span> ${esc(m.text)}</div>`).join(''):'<div class="empty">Todavía no registras comidas hoy.</div>';$('mealList').innerHTML=meals.length?meals.map((m,i)=>`<div class="listitem"><div class="row"><div><span class="tag">${esc(m.type)}</span><div style="margin-top:5px">${esc(m.text)}</div></div><button class="btn ghost small" onclick="deleteMeal(${i})">Quitar</button></div></div>`).join(''):'<div class="empty">Sin comidas registradas.</div>';$('activityList').innerHTML=acts.length?acts.map(a=>`<div class="listitem row"><span>${esc(a.type)}</span><b>${a.minutes} min</b></div>`).join(''):'<div class="empty">Aún no hay actividad registrada.</div>';
-$('pAge').value=p.age;$('pHeight').value=p.height;$('pGoal').value=p.goal;$('pTime').value=p.time;$('pWake').value=p.wake||'07:00';$('remindersOn').checked=!!data.settings.reminders;$('reminderTime').value=data.settings.reminderTime||'10:00';$('reminderText').value=data.settings.reminderText||'Toma un poco de agua.';renderProgress(ws);renderFoodSuggestions();if(!data.bestStreak)data.bestStreak=streakCalc();save()}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderProgress(ws){let first=ws[0],last=ws.at(-1);$('weightChange').textContent=first&&last?(last.weight-first.weight>0?'+':'')+(last.weight-first.weight).toFixed(1)+' kg':'—';let scores=Object.values(data.days).map(x=>habits.filter(h=>x.habits?.[h.id]).length/4*100);$('avgHabits').textContent=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)+'%':'—';if(ws.length<2){$('weightChart').innerHTML='<div class="empty">Agrega al menos dos registros para ver tu gráfica de peso.</div>'}else{let vals=ws.slice(-8),min=Math.min(...vals.map(x=>x.weight))-1,max=Math.max(...vals.map(x=>x.weight))+1,pts=vals.map((x,i)=>`${20+i*260/(vals.length-1)},${145-(x.weight-min)/(max-min)*115}`).join(' ');$('weightChart').innerHTML=`<svg class="chart" viewBox="0 0 280 170" preserveAspectRatio="none"><line x1="15" y1="145" x2="270" y2="145" stroke="#39453c"/><polyline points="${pts}" fill="none" stroke="#b7f36b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${vals.map((x,i)=>`<circle cx="${20+i*260/(vals.length-1)}" cy="${145-(x.weight-min)/(max-min)*115}" r="4" fill="#b7f36b"/>`).join('')}</svg><div class="tiny">Peso en kg · últimos ${vals.length} registros</div>`}$('weightList').innerHTML=ws.slice().reverse().slice(0,5).map(x=>`<div class="listitem row"><span>${x.date}</span><b>${x.weight} kg</b></div>`).join('');let labels=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let k=d.toISOString().slice(0,10),x=data.days[k],v=x?habits.filter(h=>x.habits?.[h.id]).length:0;labels.push({k,v})}$('weeklyBars').innerHTML=labels.map(x=>`<div class="row" style="margin:9px 0"><span class="tiny" style="width:80px">${x.k.slice(5)}</span><div class="progress" style="flex:1;margin:0"><span style="width:${x.v/4*100}%"></span></div><span class="tiny">${x.v}/4</span></div>`).join('')}
-function renderFoodSuggestions(){let opts=['Huevos','Frijoles','Tortillas','Pollo','Atún','Arroz','Ensalada','Fruta','Yogur','Avena'];$('foodSuggestions').innerHTML=opts.map(x=>`<button onclick="appendFood('${x}')">${x}</button>`).join('')}
-function appendFood(x){$('mealInput').value=($('mealInput').value?$('mealInput').value+', ':'')+x}
-function tickReminder(){if(!data.profile||!data.settings.reminders)return;let now=new Date(),time=now.toTimeString().slice(0,5),key=today()+'_'+time;if(time===data.settings.reminderTime&&sessionStorage.getItem('nexo_last_reminder')!==key){sessionStorage.setItem('nexo_last_reminder',key);if('Notification'in window&&Notification.permission==='granted')new Notification('NEXO',{body:data.settings.reminderText});else{let n=document.createElement('div');n.className='notice';n.textContent=data.settings.reminderText;document.querySelector('main').prepend(n);setTimeout(()=>n.remove(),10000)}}}
-$('today').textContent=dateLabel();$('weightDate').value=today();if(!data.profile)showTab('setup');else showTab('home');setInterval(tickReminder,15000);
-</script>
-<script>
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(error => {
-      console.warn('NEXO: no se pudo activar el modo de aplicación.', error);
-    });
-  });
+const blank=()=>({profile:null,days:{},weights:[],bestStreak:0});
+let data=load();
+function load(){try{let x=JSON.parse(localStorage.getItem('nexo_vida_v1'));return x&&typeof x==='object'?Object.assign(blank(),x):blank()}catch(e){return blank()}}
+function save(){try{localStorage.setItem('nexo_vida_v1',JSON.stringify(data))}catch(e){alert('No se pudieron guardar los datos. Libera espacio en el navegador e inténtalo de nuevo.')}}
+function day(){if(!data.days[todayStr()])data.days[todayStr()]={water:0,habits:{},minutes:0};return data.days[todayStr()]}
+function esc(s){return String(s).replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+/* ---------- Plan de 7 días, 20 min, en casa, sin equipo ---------- */
+const WARM=[
+ {name:'Marcha en el sitio',detail:'Marcha suave, moviendo los brazos. Respira tranquilo.',kind:'time',n:60},
+ {name:'Círculos de brazos',detail:'Círculos lentos hacia adelante y hacia atrás.',kind:'time',n:30},
+ {name:'Rotación de cadera',detail:'Manos en la cintura, círculos lentos a cada lado.',kind:'time',n:30}
+];
+const COOL=[
+ {name:'Respiración profunda',detail:'Inhala por la nariz, exhala lento por la boca.',kind:'time',n:60},
+ {name:'Estiramiento de piernas',detail:'Estira una pierna a la vez, sin rebotar. Sostén.',kind:'time',n:60},
+ {name:'Estiramiento de brazos y espalda',detail:'Cruza un brazo al frente y luego el otro. Suelta los hombros.',kind:'time',n:60}
+];
+const ROUTINES={
+ 1:{title:'Lunes · Piernas y glúteos',focus:'Fuerza de piernas, con apoyo de una silla si la necesitas.',main:[
+   {name:'Sentadilla a la silla',detail:'Baja como si te fueras a sentar y vuelve a subir. Rodillas sin pasar mucho la punta del pie.',kind:'reps',n:12},
+   {name:'Puente de glúteo',detail:'Acostado, pies apoyados, sube la cadera y aprieta el glúteo arriba.',kind:'reps',n:12},
+   {name:'Zancada atrás',detail:'Da un paso atrás y baja suave. Alterna piernas.',kind:'reps',n:8},
+   {name:'Elevación de talones',detail:'Párate derecho, sube a puntas y baja lento. Apóyate en una pared si quieres.',kind:'reps',n:15}]},
+ 2:{title:'Martes · Brazos y pecho',focus:'Brazos y pecho, sin peso. Si quieres, usa 2 botellas de agua como peso.',main:[
+   {name:'Flexiones en pared',detail:'Manos en la pared, baja el pecho y empuja. Más lejos de la pared, más difícil.',kind:'reps',n:10},
+   {name:'Fondos en silla',detail:'Manos en el borde de una silla firme, baja el cuerpo y sube.',kind:'reps',n:10},
+   {name:'Elevación de brazos',detail:'Sube los brazos a los lados hasta la altura del hombro y baja lento.',kind:'reps',n:12},
+   {name:'Plancha con toque de hombro',detail:'En plancha, toca un hombro con la mano contraria, sin mover mucho la cadera.',kind:'reps',n:10}]},
+ 3:{title:'Miércoles · Cardio suave',focus:'Mover el corazón sin brincos ni impacto fuerte.',main:[
+   {name:'Marcha rápida en el sitio',detail:'Marcha subiendo un poco las rodillas, brazos moviéndose.',kind:'time',n:60},
+   {name:'Pasos laterales',detail:'Dos pasos a la derecha, dos a la izquierda, ritmo constante.',kind:'time',n:40},
+   {name:'Rodillas arriba suave',detail:'Sube una rodilla y luego la otra, sin brincar.',kind:'time',n:40},
+   {name:'Talones al glúteo',detail:'Camina en el sitio llevando el talón hacia atrás.',kind:'time',n:40}]},
+ 4:{title:'Jueves · Abdomen y espalda',focus:'Centro del cuerpo y espalda, despacio y con control.',main:[
+   {name:'Plancha',detail:'Codos apoyados, cuerpo recto como una tabla. No dejes caer la cadera.',kind:'time',n:30},
+   {name:'Abdominal corto',detail:'Acostado, sube solo los hombros, sin jalar el cuello.',kind:'reps',n:12},
+   {name:'Superman suave',detail:'Boca abajo, levanta un brazo y la pierna contraria, baja y alterna.',kind:'reps',n:10},
+   {name:'Plancha lateral',detail:'De lado, apoya el codo y sube la cadera. Cambia de lado a la mitad del tiempo.',kind:'time',n:40}]},
+ 5:{title:'Viernes · Cuerpo completo',focus:'Un poco de todo, para cerrar la semana fuerte.',main:[
+   {name:'Sentadilla a la silla',detail:'Baja como si te fueras a sentar y vuelve a subir.',kind:'reps',n:10},
+   {name:'Flexiones en pared',detail:'Manos en la pared, baja el pecho y empuja.',kind:'reps',n:8},
+   {name:'Puente de glúteo',detail:'Acostado, sube la cadera y aprieta arriba.',kind:'reps',n:12},
+   {name:'Marcha rápida en el sitio',detail:'Marcha con brazos, ritmo constante, un minuto.',kind:'time',n:60}]},
+ 6:{title:'Sábado · Movilidad y estiramiento',focus:'Día suave: soltar el cuerpo y respirar.',main:[
+   {name:'Gato-vaca',detail:'En cuatro puntos, arquea y redondea la espalda despacio.',kind:'reps',n:10},
+   {name:'Estiramiento de cuello',detail:'Inclina la cabeza a cada lado y sostén, sin forzar.',kind:'time',n:40},
+   {name:'Estiramiento de cadera',detail:'Sentado, un tobillo sobre la rodilla contraria, inclínate suave al frente.',kind:'time',n:40},
+   {name:'Estiramiento de piernas',detail:'Una pierna estirada al frente, inclínate despacio hacia ella.',kind:'time',n:40}]},
+ 0:{title:'Domingo · Descanso activo',focus:'Hoy no hay rutina fuerte. Camina suave 20 minutos, en casa o fuera.',main:[
+   {name:'Caminata suave',detail:'Camina a tu ritmo, sin prisa. Si estás en casa, camina por la casa o marcha en el sitio.',kind:'time',n:600},
+   {name:'Estiramiento suave',detail:'Estira brazos, piernas y espalda, despacio.',kind:'time',n:300}]}
+};
+const MENUS={
+ 1:{des:'Huevos con frijoles, 1 tortilla y fruta',com:'Pollo a la plancha, arroz y ensalada',cena:'Yogur natural con avena y plátano'},
+ 2:{des:'Avena con leche y plátano',com:'Atún con ensalada y 2 tostadas',cena:'Quesadillas de queso con nopales'},
+ 3:{des:'Huevos con nopales y 1 tortilla',com:'Tacos de guisado con agua natural',cena:'Fruta con yogur natural'},
+ 4:{des:'Licuado de leche, avena y plátano',com:'Pechuga a la plancha, frijoles y ensalada',cena:'Sándwich de pollo'},
+ 5:{des:'Huevos con champiñones y frijoles',com:'Pescado o pollo al horno, arroz y verduras',cena:'Avena con leche y canela'},
+ 6:{des:'Molletes con frijoles y queso',com:'Caldo de pollo con verduras y tortillas',cena:'Ensalada de atún'},
+ 0:{des:'Fruta, yogur y avena',com:'Comida en familia, sin refresco: agua natural',cena:'Algo ligero: fruta o yogur'}
+};
+const HABITS=[
+ {id:'move',name:'Me moví 20 minutos',desc:'Rutina, caminata o lo que hayas hecho hoy'},
+ {id:'fruit',name:'Comí fruta o verdura',desc:'En alguna comida del día'},
+ {id:'sleep',name:'Me acosté a una hora razonable',desc:'Descansar también es parte del plan'}
+];
+const DAYS=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+
+function weekNumber(){
+ if(!data.profile||!data.profile.created)return 1;
+ let start=new Date(data.profile.created+'T12:00:00'),now=new Date();
+ return Math.max(1,Math.floor((now-start)/86400000/7)+1);
 }
+function level(){return weekNumber()>=3?2:1}
+function adj(step){
+ let s=Object.assign({},step);
+ if(level()===2){if(s.kind==='reps')s.n=Math.min(s.n+2,20);else if(s.n<120)s.n+=10}
+ return s;
+}
+function todayRoutine(){return ROUTINES[new Date().getDay()]}
+function buildSequence(r){
+ let seq=[];
+ WARM.forEach(s=>seq.push(Object.assign({},s,{phase:'Calentamiento'})));
+ for(let round=1;round<=2;round++){
+   r.main.forEach((m,i)=>{
+     seq.push(Object.assign(adj(m),{phase:'Ronda '+round+' de 2'}));
+     if(i<r.main.length-1)seq.push({name:'Descanso',detail:'Respira, toma un poco de agua.',kind:'time',n:30,phase:'Descanso'});
+   });
+   if(round===1)seq.push({name:'Descanso entre rondas',detail:'Respira y toma agua. Ya llevas la mitad.',kind:'time',n:60,phase:'Descanso'});
+ }
+ COOL.forEach(s=>seq.push(Object.assign({},s,{phase:'Para terminar'})));
+ return seq;
+}
+
+/* ---------- Navegación y setup ---------- */
+function showTab(name){
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ $(name).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));
+ if(name==='setup')document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('active'));
+ stopPlayerTimer();render();try{window.scrollTo(0,0)}catch(e){}
+}
+function saveSetup(){
+ let weight=+$('sWeight').value,goal=+$('sGoal').value;
+ if(!Number.isFinite(weight)||weight<30||weight>300||!Number.isFinite(goal)||goal<30||goal>300){alert('Revisa los pesos: escribe un número entre 30 y 300 kg.');return}
+ data.profile={weight,goal,created:todayStr()};
+ if(!data.weights.length)data.weights.push({date:todayStr(),weight});
+ save();showTab('home');
+}
+
+/* ---------- Rutina guiada (el temporizador SÍ guarda) ---------- */
+let seq=[],idx=0,remaining=0,elapsedSec=0,playerTimer=null,paused=false,walkMode=false;
+function scrollToEl(el){try{if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}
+function startRoutine(){
+ walkMode=false;seq=buildSequence(todayRoutine());idx=0;elapsedSec=0;paused=false;
+ $('player').classList.remove('hidden');$('startBtn').textContent='Rutina en curso…';
+ showStep();scrollToEl($('player'));
+}
+function walkOnly(){
+ walkMode=true;seq=[{name:'Caminata suave',detail:'Camina a tu ritmo, en casa o fuera. Sin prisa.',kind:'time',n:1200,phase:'Hoy'}];idx=0;elapsedSec=0;paused=false;
+ $('player').classList.remove('hidden');showStep();scrollToEl($('player'));
+}
+function fmt(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function showStep(){
+ stopPlayerTimer();
+ let s=seq[idx];if(!s){finishRoutine();return}
+ $('stepCount').textContent='Paso '+(idx+1)+' de '+seq.length+' · '+s.phase;
+ $('stepName').textContent=s.name;$('stepDetail').textContent=s.detail;
+ $('playerBar').style.width=Math.round(idx/seq.length*100)+'%';
+ $('elapsed').textContent=fmt(elapsedSec);
+ if(s.kind==='time'){
+   remaining=s.n;$('stepTimer').textContent=fmt(remaining);
+   $('stepHint').textContent=s.n>=60?'Sigue a tu ritmo, no hay prisa.':'';
+   $('doneStepBtn').classList.add('hidden');
+   playerTimer=setInterval(()=>{
+     if(paused)return;
+     remaining--;elapsedSec++;
+     $('stepTimer').textContent=fmt(Math.max(0,remaining));
+     $('elapsed').textContent=fmt(elapsedSec);
+     if(remaining<=0){idx++;showStep()}
+   },1000);
+ }else{
+   $('stepTimer').textContent=s.n+' repeticiones';
+   $('stepHint').textContent='Hazlas despacio. Cuando termines, toca “Listo”.';
+   $('doneStepBtn').classList.remove('hidden');
+   playerTimer=setInterval(()=>{if(!paused){elapsedSec++;$('elapsed').textContent=fmt(elapsedSec)}},1000);
+ }
+ $('pauseBtn').textContent='Pausar';paused=false;
+}
+function togglePause(){
+ paused=!paused;$('pauseBtn').textContent=paused?'Continuar':'Pausar';
+}
+function skipStep(){idx++;showStep()}
+function nextStep(){idx++;showStep()}
+function stopPlayerTimer(){if(playerTimer){clearInterval(playerTimer);playerTimer=null}}
+function cancelRoutine(){
+ stopPlayerTimer();$('player').classList.add('hidden');$('startBtn').textContent='▶ Empezar mi rutina de hoy';render();
+}
+function finishRoutine(){
+ stopPlayerTimer();
+ let mins=Math.max(1,Math.round(elapsedSec/60));
+ let d=day();d.minutes=Math.max(d.minutes,mins);d.habits.move=true;
+ save();$('player').classList.add('hidden');$('startBtn').textContent='▶ Empezar mi rutina de hoy';
+ render();
+ alert('¡Listo! Hiciste '+mins+' minutos hoy. Eso ya cuenta, no necesitas más por hoy.');
+}
+
+/* ---------- Hábitos, agua y peso ---------- */
+function toggleHabit(id){let h=day().habits;h[id]=!h[id];save();render()}
+function habitHTML(h){let yes=!!day().habits[h.id];return '<div class="habit"><button class="check '+(yes?'done':'')+'" aria-label="Marcar hábito" onclick="toggleHabit(\''+h.id+'\')">'+(yes?'✓':'')+'</button><div class="grow"><b>'+h.name+'</b><small>'+h.desc+'</small></div><span class="tiny">'+(yes?'Hecho':'Pendiente')+'</span></div>'}
+function addWater(ml){day().water+=ml;save();render()}
+function addWeight(){
+ let w=+$('weightInput').value,d=$('weightDate').value||todayStr();
+ if(!Number.isFinite(w)||w<30||w>300){alert('Escribe un peso válido.');return}
+ let same=data.weights.find(x=>x.date===d);
+ if(same){if(!confirm('Ya existe un registro para esa fecha. ¿Quieres reemplazarlo?'))return;same.weight=w}
+ else data.weights.push({date:d,weight:w});
+ data.weights.sort((a,b)=>a.date.localeCompare(b.date));
+ $('weightInput').value='';save();render();
+}
+function streakCalc(){
+ let n=0,d=new Date();
+ for(let i=0;i<365;i++){
+   let k=d.toISOString().slice(0,10),x=data.days[k];
+   let moved=x&&(x.habits&&x.habits.move||x.minutes>=15);
+   if(moved)n++;
+   else if(i===0){d.setDate(d.getDate()-1);continue}
+   else break;
+   d.setDate(d.getDate()-1);
+ }
+ return n;
+}
+function exportData(){
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download='nexo-respaldo-'+todayStr()+'.json';a.click();URL.revokeObjectURL(a.href);
+}
+function importData(e){
+ let f=e.target.files[0];if(!f)return;let r=new FileReader();
+ r.onload=()=>{try{let x=JSON.parse(r.result);if(!x||typeof x!=='object'||!x.profile||!Array.isArray(x.weights)||typeof x.days!=='object')throw Error();
+ if(!confirm('Esto reemplazará los datos actuales. ¿Continuar?'))return;
+ data=Object.assign(blank(),x);save();render();alert('Respaldo importado.')}
+ catch(err){alert('El archivo no parece ser un respaldo válido de NEXO.')}
+ finally{e.target.value=''}};r.readAsText(f);
+}
+function resetAll(){
+ if(!confirm('¿Borrar todos tus registros y tu perfil? Esta acción no se puede deshacer.'))return;
+ if(!confirm('Confirma una vez más: se eliminarán tus datos guardados en este dispositivo.'))return;
+ localStorage.removeItem('nexo_vida_v1');data=blank();cancelRoutine();showTab('setup');
+}
+
+/* ---------- Pantallas ---------- */
+function render(){
+ if(!data.profile){$('setup').classList.add('active');$('home').classList.remove('active');$('nav').classList.add('hidden');$('today').textContent=dateLabel();return}
+ $('nav').classList.remove('hidden');$('today').textContent=dateLabel();
+ let p=data.profile,d=day(),r=todayRoutine(),wd=new Date().getDay();
+ let done=HABITS.filter(h=>d.habits[h.id]).length;
+ $('greeting').textContent=new Date().getHours()<12?'Buenos días.':new Date().getHours()<19?'Vamos paso a paso.':'Cierra el día con calma.';
+ $('todayTitle').textContent=r.title;$('todayFocus').textContent=r.focus+(level()===2?' · Semana '+weekNumber()+': un poco más fuerte.':' · Semana '+weekNumber()+'.');
+ $('daybar').style.width=Math.round(done/3*100)+'%';
+ $('doneCount').textContent=done+' de 3 hábitos de hoy';
+ let cur=streakCalc();data.bestStreak=Math.max(data.bestStreak||0,cur);
+ $('streak').textContent='Racha: '+cur+' días';
+ $('homeHabits').innerHTML=HABITS.map(habitHTML).join('');
+ $('waterBig').textContent=d.water;$('waterBar').style.width=Math.min(100,d.water/2000*100)+'%';
+ let m=MENUS[wd];
+ $('todayFood').innerHTML='<div class="listitem"><span class="tag">Desayuno</span><div style="margin-top:5px">'+esc(m.des)+'</div></div><div class="listitem"><span class="tag">Comida</span><div style="margin-top:5px">'+esc(m.com)+'</div></div><div class="listitem"><span class="tag">Cena</span><div style="margin-top:5px">'+esc(m.cena)+'</div></div><div class="tiny" style="margin-top:8px">No tienes que seguirlo al pie de la letra. Es una idea para que no tengas que pensar qué comer.</div>';
+ $('weekLabel').textContent='Plan de 7 días, 20 minutos cada uno, en casa y sin equipo. Vas en la semana '+weekNumber()+'.';
+ $('weekPlan').innerHTML=Object.keys(ROUTINES).sort((a,b)=>{let order=[1,2,3,4,5,6,0];return order.indexOf(+a)-order.indexOf(+b)}).map(k=>{
+   let rr=ROUTINES[k],isToday=+k===wd;
+   return '<div class="card" style="'+(isToday?'border-color:var(--green)':'')+'"><div class="row"><h3>'+rr.title+'</h3>'+(isToday?'<span class="tag">Hoy</span>':'')+'</div><p class="tiny">'+rr.focus+'</p>'+rr.main.map(x=>{let a=adj(x);return '<div class="exercise"><b>'+esc(a.name)+'</b> · '+(a.kind==='reps'?a.n+' repeticiones':a.n>=60?Math.round(a.n/60)+' min':a.n+' seg')+'<br><span class="tiny">'+esc(a.detail)+'</span></div>'}).join('')+'<p class="tiny">Se hace en 2 rondas, con descanso de 30 segundos entre ejercicios. Calentamiento y estiramiento incluidos.</p></div>';
+ }).join('');
+ $('weekFood').innerHTML=Object.keys(MENUS).sort((a,b)=>{let order=[1,2,3,4,5,6,0];return order.indexOf(+a)-order.indexOf(+b)}).map(k=>{
+   let mm=MENUS[k];
+   return '<div class="card"><h3>'+DAYS[k]+( +k===wd?' · Hoy':'')+'</h3><div class="listitem"><span class="tag">Desayuno</span><div style="margin-top:5px">'+esc(mm.des)+'</div></div><div class="listitem"><span class="tag">Comida</span><div style="margin-top:5px">'+esc(mm.com)+'</div></div><div class="listitem"><span class="tag">Cena</span><div style="margin-top:5px">'+esc(mm.cena)+'</div></div></div>';
+ }).join('');
+ let ws=data.weights.slice().sort((a,b)=>a.date.localeCompare(b.date)),first=ws[0],last=ws[ws.length-1];
+ $('weightChange').textContent=first&&last?(last.weight-first.weight>0?'+':'')+(last.weight-first.weight).toFixed(1)+' kg':'—';
+ $('bestStreak').textContent=data.bestStreak+' días';
+ if(ws.length<2){$('weightChart').innerHTML='<div class="empty">Agrega al menos dos registros para ver tu gráfica de peso.</div>'}
+ else{
+   let vals=ws.slice(-8),min=Math.min.apply(null,vals.map(x=>x.weight))-1,max=Math.max.apply(null,vals.map(x=>x.weight))+1,range=(max-min)||1;
+   let pts=vals.map((x,i)=>{let cx=vals.length===1?140:20+i*260/(vals.length-1);return cx+','+(145-(x.weight-min)/range*115)}).join(' ');
+   $('weightChart').innerHTML='<svg class="chart" viewBox="0 0 280 170" preserveAspectRatio="none"><line x1="15" y1="145" x2="270" y2="145" stroke="#39453c"/><polyline points="'+pts+'" fill="none" stroke="#b7f36b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+vals.map((x,i)=>{let cx=vals.length===1?140:20+i*260/(vals.length-1);return '<circle cx="'+cx+'" cy="'+(145-(x.weight-min)/range*115)+'" r="4" fill="#b7f36b"/>'}).join('')+'</svg><div class="tiny">Peso en kg · últimos '+vals.length+' registros</div>';
+ }
+ $('weightList').innerHTML=ws.slice().reverse().slice(0,5).map(x=>'<div class="listitem row"><span>'+x.date+'</span><b>'+x.weight+' kg</b></div>').join('');
+ let dots='';
+ for(let i=6;i>=0;i--){let dt=new Date();dt.setDate(dt.getDate()-i);let k=dt.toISOString().slice(0,10),x=data.days[k],mv=x&&(x.habits&&x.habits.move||x.minutes>=15);dots+='<div class="dot '+(mv?'done':'')+'">'+(mv?'✓':DAYS[dt.getDay()].slice(0,2))+'</div>'}
+ $('weekDots').innerHTML=dots;
+ save();
+}
+$('today').textContent=dateLabel();$('weightDate').value=todayStr();
+if(!data.profile)showTab('setup');else showTab('home');
 </script>
-</body></html>
+</body>
+</html>
