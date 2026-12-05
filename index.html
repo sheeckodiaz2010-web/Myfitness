@@ -1141,6 +1141,15 @@
       /* ============ State (in-memory, this session) ============ */
       var profile = { name:"", onboarded:false, sex:"m", age:"", weight:"", height:"", activity:"1.55", objective:"lose", goalWeight:"", pace:"0.5", addBurned:true };
       var state = { goal:2000, days:{}, favorites:[], recents:[], weights:[], fast:null, fastPlan:16 };
+      /* Restaurar datos guardados en este telefono */
+      try {
+        var __saved = JSON.parse(localStorage.getItem("welmi_save_v1") || "null");
+        if (__saved && __saved.profile) {
+          Object.assign(profile, __saved.profile);
+          if (__saved.state) Object.assign(state, __saved.state);
+        }
+      } catch (e) {}
+
       var viewDate = new Date(); viewDate.setHours(0,0,0,0);
       var sheetMeal = "comida";
       var currentTab = "home";
@@ -2185,6 +2194,13 @@
       renderExercises();
       render();
       if(!profile.onboarded) obShow();
+      /* Guardar datos en este telefono */
+      function __welmiSave(){
+        try { localStorage.setItem("welmi_save_v1", JSON.stringify({profile: profile, state: state})); } catch (e) {}
+      }
+      setInterval(__welmiSave, 2000);
+      window.addEventListener("beforeunload", __welmiSave);
+
     })();
     </script>
   </body>
